@@ -128,4 +128,5 @@
         <item quantity="one">%1$d document</item>
         <item quantity="other">%1$d documents</item>
     </plurals>
+    <string name="share_send">Share</string>
 </resources>

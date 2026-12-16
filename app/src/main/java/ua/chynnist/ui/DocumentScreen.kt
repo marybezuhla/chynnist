@@ -34,12 +34,15 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalTextToolbar
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -65,6 +68,7 @@ import ua.chynnist.R
 import ua.chynnist.text.Align
 import ua.chynnist.text.Block
 import ua.chynnist.text.Cell
+import ua.chynnist.text.Citation
 import ua.chynnist.text.Mark
 import ua.chynnist.text.Para
 import ua.chynnist.text.Reading
@@ -120,6 +124,10 @@ fun DocumentScreen(
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             val links = TextLinkStyles(SpanStyle(color = scheme.primary, textDecoration = TextDecoration.Underline))
+            // Selected text is copied and sent as a quote with where it is from
+            val view = LocalView.current
+            val menu = remember(reading) { SelectionMenu(view) { quote(reading, list, it) } }
+            CompositionLocalProvider(LocalTextToolbar provides menu) {
             SelectionContainer {
                 LazyColumn(
                     Modifier.widthIn(max = READING_WIDTH).fillMaxWidth(),
@@ -137,9 +145,31 @@ fun DocumentScreen(
                     }
                 }
             }
+            }
         }
     }
 }
+
+/** [selection] as a quote: the blocks it came from are looked for around the ones on screen. */
+private fun quote(reading: Reading, list: LazyListState, selection: String): String {
+    val shown = list.layoutInfo.visibleItemsInfo
+    val near = if (shown.isEmpty()) {
+        reading.blocks.indices
+    } else {
+        (shown.first().index - HEAD_ITEMS - NEAR)..(shown.last().index - HEAD_ITEMS + NEAR)
+    }
+    val blocks = Citation.blocksOf(reading, selection, near)
+    val anchor = Citation.anchor(reading, blocks)
+    return Citation.text(
+        quote = selection,
+        source = Citation.source(reading, reading.kinds, blocks),
+        edition = reading.edition?.let { "редакція від " + showDate(it) },
+        link = radaUrl(reading.path + if (anchor != null) "#$anchor" else ""),
+    )
+}
+
+/** How far around the blocks on screen a selection is looked for (it can run beyond them). */
+private const val NEAR = 40
 
 private fun TextStyle.scaled(scale: Float) = copy(
     fontSize = if (fontSize.isSpecified) fontSize * scale else fontSize,

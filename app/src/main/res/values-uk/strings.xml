@@ -125,4 +125,5 @@
         <item quantity="many">%1$d документів</item>
         <item quantity="other">%1$d документа</item>
     </plurals>
+    <string name="share_send">Поділитися</string>
 </resources>

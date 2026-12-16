@@ -56,6 +56,11 @@ internal fun EraseAll() {
 
 private fun erase(context: Context) {
     val app = context.applicationContext
+    // A quote copied from Chynnist does not stay in the clipboard (anything else copied there is not Chynnist's to erase)
+    try {
+        val clip = app.getSystemService(android.content.ClipboardManager::class.java)
+        if (clip?.primaryClipDescription?.label == ua.chynnist.text.Citation.CLIP_LABEL) clip.clearPrimaryClip()
+    } catch (_: Exception) { /* the rest still goes */ }
     // The app's language is kept by Android itself (13 and newer): back to "as on the phone"
     if (android.os.Build.VERSION.SDK_INT >= 33) {
         try { app.getSystemService(android.app.LocaleManager::class.java)?.applicationLocales = android.os.LocaleList.getEmptyLocaleList() } catch (_: Exception) { /* the rest still goes */ }
