@@ -29,6 +29,8 @@ import ua.chynnist.ui.AboutPage
 import ua.chynnist.ui.AppLanguage
 import ua.chynnist.ui.DocumentList
 import ua.chynnist.ui.DocumentScreen
+import ua.chynnist.ui.FollowedList
+import ua.chynnist.ui.SearchList
 import ua.chynnist.ui.Names
 import ua.chynnist.ui.NoLaws
 import ua.chynnist.ui.Sections
@@ -164,6 +166,29 @@ class ScreensTest {
         SettingsPage(
             Look(), onLook = {}, language = AppLanguage.Choice.AUTO, onLanguage = {}, onAbout = {}, onBack = {},
             laws = Library.State.Ready(Library.Info("Законодавство України (пробна збірка)", 1, "2026-11-18", 28, test = true, fields = fields)),
+        )
+    }
+
+    // Search and the followed documents
+    private fun search(name: String, query: String, results: List<DocRow>?) = shot(name, Theme.NEBO) {
+        Sections(Tab.SEARCH, onTab = {}, onSettings = {}) { _, padding ->
+            SearchList(query, onQuery = {}, results = results, names = Names(fields, "uk"), onOpen = {}, modifier = Modifier.padding(padding))
+        }
+    }
+
+    @Test fun searchEmpty() = search("24-search", "", emptyList())
+    @Test fun searchFound() = search("25-search-found", "трудов догов", rows.take(3))
+    @Test fun searchNothing() = search("26-search-nothing", "квантов", emptyList())
+    @Test fun followed() = shot("27-followed", Theme.NEBO) {
+        Sections(Tab.FOLLOWED, onTab = {}, onSettings = {}) { _, padding ->
+            FollowedList(rows.take(2), Names(fields, "uk"), onOpen = {}, modifier = Modifier.padding(padding))
+        }
+    }
+    @Test fun documentFollowed() = shot("28-document-followed", Theme.NEBO) {
+        DocumentScreen(
+            reading = remember { constitution() }, names = Names(fields, "uk"), test = false, scale = 1f, onScale = {},
+            list = rememberLazyListState(), followed = true, jump = null, onJumped = {},
+            onLink = {}, onToc = {}, onBack = {},
         )
     }
 }

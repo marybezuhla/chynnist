@@ -75,7 +75,7 @@
     <string name="empty_news">New and changed documents will show here as soon as the app gets its first data.</string>
     <string name="empty_documents">Open a file with laws in the Suvii format (.suvii). Later the app will get and update the laws by itself.</string>
     <string name="empty_search">Here you will search all documents without the internet.</string>
-    <string name="empty_followed">The documents you follow will be here; their changes will show first.</string>
+    <string name="empty_followed">Documents you follow will be here. To add one, open it and tap the bookmark at the top.</string>
     <string name="list_reading">Reading the list…</string>
     <string name="order_title_short">by title</string>
     <string name="order_newest_short">newest editions first</string>
@@ -129,4 +129,14 @@
         <item quantity="other">%1$d documents</item>
     </plurals>
     <string name="share_send">Share</string>
+    <string name="search_field">Search all documents</string>
+    <string name="search_hint">Words or their beginnings: labour contr</string>
+    <string name="search_about">Searches the text and titles of every document on the phone, without the internet. Each word may be cut short.</string>
+    <string name="search_running">Searching…</string>
+    <string name="search_nothing">Nothing found. Try fewer words or shorter beginnings.</string>
+    <string name="search_best">Showing the %1$d best matches. Add a word to narrow them.</string>
+    <string name="followed_about">Documents you follow. The list is kept on this phone only.</string>
+    <string name="follow">Follow</string>
+    <string name="followed_on">following</string>
+    <string name="followed_off">not following</string>
 </resources>

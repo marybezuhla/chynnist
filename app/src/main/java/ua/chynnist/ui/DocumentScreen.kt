@@ -49,6 +49,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -88,6 +89,8 @@ fun DocumentScreen(
     scale: Float,
     onScale: (Float) -> Unit,
     list: LazyListState,
+    followed: Boolean = false,
+    onFollow: (Boolean) -> Unit = {},
     jump: String?,
     onJumped: () -> Unit,
     onLink: (String) -> Unit,
@@ -103,11 +106,20 @@ fun DocumentScreen(
         }
     }
     val place by remember(reading) { derivedStateOf { reading.place(maxOf(0, list.firstVisibleItemIndex - HEAD_ITEMS)) } }
+    val followState = stringResource(if (followed) R.string.followed_on else R.string.followed_off)
     Scaffold(
         containerColor = scheme.background,
         topBar = {
             // The title is the first thing in the text itself (whole, at any font size); the bar holds the actions
             Bar("", onBack) {
+                // Followed: kept on this phone only, first among the followed
+                IconButton(onClick = { onFollow(!followed) }, modifier = Modifier.semantics { stateDescription = followState }) {
+                    Icon(
+                        painterResource(if (followed) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border),
+                        contentDescription = stringResource(R.string.follow),
+                        tint = if (followed) scheme.primary else scheme.onSurfaceVariant,
+                    )
+                }
                 if (reading.toc.isNotEmpty()) {
                     IconButton(onClick = onToc) { Icon(painterResource(R.drawable.ic_toc), contentDescription = stringResource(R.string.toc)) }
                 }

@@ -73,6 +73,10 @@ class LawsTest {
         assertEquals(listOf("1" to 3L, "21" to 2L, "10" to 1L, "17" to 1L), Laws.kinds(db, activeOnly = true))
     }
 
+    @Test fun rowsByPathKeepTheOrderAndSkipWhatIsNotHere() {
+        assertEquals(listOf("laws/6", "laws/3"), Laws.byPaths(db, listOf("laws/6", "laws/99", "laws/3", "laws/6")).map { it.path })
+    }
+
     @Test fun whetherADocumentIsHere() {
         assertTrue(Laws.has(db, "laws/3"))
         assertFalse(Laws.has(db, "laws/99"))
