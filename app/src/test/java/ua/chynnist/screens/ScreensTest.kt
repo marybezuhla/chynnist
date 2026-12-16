@@ -179,7 +179,7 @@ class ScreensTest {
     @Test fun searchEmpty() = search("24-search", "", emptyList())
     @Test fun searchFound() = search("25-search-found", "трудов догов", rows.take(3))
     @Test fun searchNothing() = search("26-search-nothing", "квантов", emptyList())
-    @Test fun followed() = shot("27-followed", Theme.NEBO) {
+    @Test fun followedList() = shot("27-followed", Theme.NEBO) {
         Sections(Tab.FOLLOWED, onTab = {}, onSettings = {}) { _, padding ->
             FollowedList(rows.take(2), Names(fields, "uk"), onOpen = {}, modifier = Modifier.padding(padding))
         }
