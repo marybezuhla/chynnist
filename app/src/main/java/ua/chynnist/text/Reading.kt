@@ -16,6 +16,8 @@ class Reading(
     val edition: String?,
     val blocks: List<Block>,
     toc: List<TocEntry>,
+    /** Kinds by the portal's code ("1" a law, "21" a code of Ukraine, "216" the Constitution). */
+    val kinds: List<String> = emptyList(),
 ) {
     /** The block each anchor leads to. */
     val anchorBlock: Map<String, Int> = buildMap {
@@ -69,6 +71,7 @@ class Reading(
                 edition = facet("edition"),
                 blocks = if (doc.mime == "text/html") Body.parse(doc.body) else plain(doc.body),
                 toc = doc.toc,
+                kinds = doc.facets.filter { it.first == "kind" }.map { it.second },
             )
         }
 
