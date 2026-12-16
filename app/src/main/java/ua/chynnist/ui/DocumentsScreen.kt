@@ -202,7 +202,7 @@ private fun Filters(filter: Filter, names: Names, onFilter: (Filter) -> Unit, on
 }
 
 @Composable
-private fun DocCard(row: DocRow?, names: Names, onOpen: (String) -> Unit) {
+internal fun DocCard(row: DocRow?, names: Names, onOpen: (String) -> Unit) {
     val scheme = MaterialTheme.colorScheme
     Surface(
         shape = RoundedCornerShape(14.dp),

@@ -115,6 +115,8 @@ class MainActivity : ComponentActivity() {
         var filter by remember { mutableStateOf(ReadingStore.filter(context)) }
         var scale by remember { mutableStateOf(ReadingStore.scale(context)) }
         var missing by rememberSaveable { mutableStateOf<String?>(null) }
+        var query by rememberSaveable { mutableStateOf("") }
+        var followed by remember { mutableStateOf(FollowedStore.load(context)) }
         val scope = rememberCoroutineScope()
 
         // Opening a file with laws: it is checked completely before it is taken
@@ -218,6 +220,11 @@ class MainActivity : ComponentActivity() {
                         info = ready.info,
                         scale = scale,
                         onScale = { scale = it; ReadingStore.saveScale(context, it) },
+                        followed = path in followed,
+                        onFollow = { on ->
+                            followed = FollowedStore.toggled(followed, path, on)
+                            FollowedStore.save(context, followed)
+                        },
                         toc = toc,
                         onToc = { toc = it },
                         onLink = ::follow,
@@ -229,6 +236,8 @@ class MainActivity : ComponentActivity() {
             else -> Sections(tab, onTab = { tab = it }, onSettings = { over = SETTINGS }) { t, padding ->
                 val modifier = Modifier.padding(padding)
                 when {
+                    ready != null && t == Tab.SEARCH -> SearchSection(ready.info, query, { query = it }, onOpen = { opened = opened + it }, modifier = modifier)
+                    ready != null && t == Tab.FOLLOWED -> FollowedSection(ready.info, followed, onOpen = { opened = opened + it }, modifier = modifier)
                     t != Tab.DOCUMENTS -> Empty(stringResource(t.empty), modifier, title = ready == null)
                     ready != null -> DocumentsSection(
                         ready.info,
@@ -267,6 +276,8 @@ private fun OpenDocument(
     info: Library.Info,
     scale: Float,
     onScale: (Float) -> Unit,
+    followed: Boolean,
+    onFollow: (Boolean) -> Unit,
     toc: Boolean,
     onToc: (Boolean) -> Unit,
     onLink: (String) -> Unit,
@@ -308,6 +319,8 @@ private fun OpenDocument(
             test = info.test,
             scale = scale,
             onScale = onScale,
+            followed = followed,
+            onFollow = onFollow,
             list = list,
             jump = jump,
             onJumped = { jump = null; if (anchor != null) onAnchorUsed() },

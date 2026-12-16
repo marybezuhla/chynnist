@@ -107,6 +107,21 @@ object Laws {
         ) { it.string(0) to it.long(1) }
     }
 
+    /** The rows of the documents at [paths] that are on the phone, in the same order. */
+    fun byPaths(db: SqlDatabase, paths: List<String>): List<DocRow> {
+        val found = HashMap<String, DocRow>()
+        for (chunk in paths.distinct().chunked(500)) {
+            db.query(
+                "SELECT d.path, d.title, ${facet("number")}, ${facet("status")}, ${facet("edition")} FROM docs d " +
+                    "WHERE d.path IN (${placeholders(chunk.size)})",
+                chunk,
+            ) {
+                found[it.string(0)] = DocRow(it.string(0), it.string(1), it.text(2), it.text(3), it.text(4))
+            }
+        }
+        return buildList { for (p in paths.distinct()) found[p]?.let(::add) }
+    }
+
     /** True if the document at [path] is on the phone. */
     fun has(db: SqlDatabase, path: String): Boolean = db.first("SELECT 1 FROM docs WHERE path = ? LIMIT 1", listOf(path)) { true } ?: false
 

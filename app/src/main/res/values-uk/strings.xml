@@ -70,7 +70,7 @@
     <string name="empty_news">Тут зʼявлятимуться нові й змінені документи, щойно застосунок отримає перші дані.</string>
     <string name="empty_documents">Відкрийте файл із законами у форматі «Сувій» (.suvii). Згодом застосунок отримуватиме й оновлюватиме закони сам.</string>
     <string name="empty_search">Тут можна буде шукати в усіх документах без інтернету.</string>
-    <string name="empty_followed">Тут будуть документи, за якими ви стежите: їхні зміни показуватимуться першими.</string>
+    <string name="empty_followed">Тут будуть документи, за якими ви стежите. Щоб додати документ, відкрийте його й торкніться закладки вгорі.</string>
     <string name="list_reading">Читаємо список…</string>
     <string name="order_title_short">за назвою</string>
     <string name="order_newest_short">спершу нові редакції</string>
@@ -126,4 +126,14 @@
         <item quantity="other">%1$d документа</item>
     </plurals>
     <string name="share_send">Поділитися</string>
+    <string name="search_field">Шукати в усіх документах</string>
+    <string name="search_hint">Слова або їх початок: трудов догов</string>
+    <string name="search_about">Пошук іде по тексту й назвах усіх документів на телефоні, без інтернету. Кожне слово можна писати не до кінця.</string>
+    <string name="search_running">Шукаємо…</string>
+    <string name="search_nothing">Нічого не знайдено. Спробуйте менше слів або коротші їх початки.</string>
+    <string name="search_best">Показано %1$d найкращих збігів. Додайте слово, щоб звузити.</string>
+    <string name="followed_about">Документи, за якими ви стежите. Список зберігається лише на цьому телефоні.</string>
+    <string name="follow">Стежити</string>
+    <string name="followed_on">стежите</string>
+    <string name="followed_off">не стежите</string>
 </resources>
